@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>German Grammar Quizzes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: calm, clear, encouraging
+   IDEA a German Schulheft: squared paper, royal-blue fountain-pen ink, the teacher's red and green marks
+   PICTURE the question card on a pale blue sheet, marked in handwriting; a grid of squares fills like a marked page
+   COLOUR white paper, Königsblau ink #1f3fbf, correction red #d4261c, tick green #17844a, amber for "maybe"
+   TYPE Lexend for titles, Atkinson Hyperlegible for text, Caveat for the teacher's marks
+   LAYOUT laptop: card left, progress and rules right; phone: title, progress grid, card, rules */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6ff,#0b1130);--paper:light-dark(#ffffff,#121a3d);--grid:light-dark(#dfe5fb,#1f2a57);--ink:light-dark(#141a33,#e9edff);--soft:light-dark(#4b5373,#aab3da);--blue:light-dark(#1f3fbf,#8ea6ff);--red:light-dark(#d4261c,#ff7a6e);--green:light-dark(#17844a,#5fd696);--amber:light-dark(#b97f00,#f2c14e);--line:light-dark(#c9d1f0,#2c3870)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+button,select{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#fff;padding-bottom:22px}
+:root[data-theme=dark] .top{background:#1a2a7a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .top{background:#1a2a7a}}
+.top .in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(28px,4.6vw,42px);text-wrap:balance}
+.top p{margin:6px 0 0;opacity:.9;font-size:16px}
+.live{font-family:Lexend,sans-serif;font-size:16px;background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;white-space:nowrap}
+.live b{font-size:20px}
+.live[hidden]{display:none}
+</style>
+<header class="band top">
+  <div class="in">
+    <div>
+      <h1 id="qTitle">German grammar quizzes</h1>
+      <p id="qSub">GCSE German · Pearson Edexcel · 72 grammar points, marked as you go</p>
+    </div>
+    <div class="live" id="live" hidden><span id="liveName"></span>Score <b id="liveScore">0</b> / <span id="liveN">15</span></div>
+  </div>
+</header>
+
+<style>
+.wrap{max-width:1180px;margin:0 auto;display:grid;gap:20px;grid-template-areas:"prog" "card" "rules"}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-areas:"card prog" "card rules";align-items:start}}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.prog{grid-area:prog}
+.prog h2{font-size:17px;margin-bottom:10px}
+.rowp{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-bottom:4px}
+.cell{aspect-ratio:1;border:1.5px solid var(--line);border-radius:5px;background:var(--paper);color:var(--soft);font-size:13px;padding:0;min-height:26px;display:grid;place-items:center;font-family:Lexend,sans-serif}
+.cell.ok{background:var(--green);border-color:var(--green);color:#fff}
+.cell.no{background:var(--red);border-color:var(--red);color:#fff}
+.cell.cur{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:14px;color:var(--soft)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.prog[hidden]{display:none}
+</style>
+<main class="band wrap">
+  <section class="panel prog" id="progPanel" aria-label="Progress" hidden>
+    <h2>Your page</h2>
+    <div id="grid"></div>
+    <div class="key"><span><i style="background:var(--green)"></i>Right</span><span><i style="background:var(--red)"></i>Wrong</span><span><i style="border:1.5px solid var(--line)"></i>To do</span></div>
+  </section>
+
+<style>
+.card{grid-area:card;background:light-dark(#e6efff,#17214d);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,32px);min-height:420px}
+.sec{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15px;color:var(--soft)}
+.sec b{color:var(--blue);font-family:Lexend,sans-serif;font-weight:500}
+.instr{margin:14px 0 6px;font-size:16px;color:var(--soft)}
+.prompt{font-family:Lexend,sans-serif;font-weight:500;font-size:clamp(22px,4vw,32px);line-height:1.3;color:var(--ink);margin:4px 0 20px;background:var(--paper);display:inline-block;padding:2px 4px;border-radius:6px}
+.gap{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--blue);text-align:center;color:var(--blue);font-family:Caveat,cursive;font-size:1.15em;line-height:1}
+.gap.bad{color:var(--red);border-color:var(--red)}
+.gap.good{color:var(--green);border-color:var(--green)}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:480px}
+.choices.long{grid-template-columns:minmax(0,1fr);max-width:640px}
+.ch{min-height:56px;border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;font-size:19px;font-family:Lexend,sans-serif;padding:8px 12px}
+.choices.long .ch{text-align:left;font-size:17px;font-family:"Atkinson Hyperlegible",sans-serif}
+.ch:hover:not(:disabled){border-color:var(--blue)}
+.ch.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 18%,var(--paper))}
+.ch.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 15%,var(--paper))}
+.ch:disabled{cursor:default}
+.ans{width:100%;font:18px/1.4 "Atkinson Hyperlegible",sans-serif;padding:14px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.ans:focus{border-color:var(--blue);outline:none}
+.uml{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.uml button{width:48px;height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:19px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{min-height:48px;padding:0 22px;border-radius:12px;border:2px solid var(--blue);background:var(--blue);color:#fff;font-family:Lexend,sans-serif;font-size:17px}
+:root[data-theme=dark] .btn{color:#0b1130}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{color:#0b1130}}
+.btn.ghost{background:var(--paper);color:var(--blue)}
+.btn:disabled{opacity:.45;cursor:default}
+.fb{margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--paper);border:1.5px solid var(--line);display:none}
+.fb.show{display:block}
+.fb.good{border-color:var(--green)}
+.fb.bad{border-color:var(--red)}
+.mark{font-family:Caveat,cursive;font-size:32px;line-height:1}
+.fb.good .mark{color:var(--green)}.fb.bad .mark{color:var(--red)}
+.fb p{margin:6px 0 0}
+.model{font-weight:700;color:var(--blue)}
+</style>
+  <section class="card" id="card" aria-live="polite"><p class="instr">Loading the quizzes…</p></section>
+
+<style>
+.rules{grid-area:rules}
+.rules summary{font-family:Lexend,sans-serif;font-weight:500;cursor:pointer;min-height:32px}
+.rules p{margin:10px 0 0;font-size:16px}
+.rules .ex{color:var(--soft);font-size:15px}
+</style>
+  <details class="panel rules" id="rules" open>
+    <summary id="rulesTitle">Remember</summary>
+    <p id="rulesTip">Pick a grammar point to see its rule here.</p>
+    <p class="ex" id="rulesEx"></p>
+  </details>
+</main>
+
+<style>
+.start h2,.res h2{font-size:clamp(28px,4vw,40px);color:var(--blue);margin-bottom:8px}
+.start p{margin:0 0 18px;color:var(--soft)}
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:700;margin-bottom:8px}
+.sel{width:min(560px,100%);font:17px/1.4 "Atkinson Hyperlegible",sans-serif;padding:13px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.sel:focus{border-color:var(--blue);outline:none}
+.pick{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;max-width:560px}
+.pick b{font-family:Lexend,sans-serif;font-weight:500}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px;background:color-mix(in srgb,var(--blue) 14%,var(--paper));color:var(--blue)}
+.tag.h{background:color-mix(in srgb,var(--amber) 22%,var(--paper));color:var(--ink)}
+.teach{margin-top:18px;font-size:14px;color:var(--soft)}
+.teach summary{cursor:pointer}
+.big{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin:18px 0}
+.score{font-family:Lexend,sans-serif;font-weight:700;font-size:clamp(56px,10vw,84px);line-height:1;color:var(--ink)}
+.score small{font-size:.4em;color:var(--soft)}
+.band-chip{font-family:Lexend,sans-serif;font-size:18px;padding:10px 16px;border-radius:12px;color:#fff}
+.miss{list-style:none;padding:0;margin:0}
+.miss li{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:16px}
+.miss .y{color:var(--red);text-decoration:line-through}
+.miss .c{color:var(--green);font-weight:700}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+.hand{text-align:center;max-width:540px;margin:0 auto;background:var(--paper);border:3px solid var(--blue);border-radius:18px;padding:clamp(20px,4vw,32px)}
+.hand .t{font-family:Lexend,sans-serif;font-size:15px;color:var(--soft);margin:0}
+.hand .gp{font-family:Lexend,sans-serif;font-size:17px;margin:8px 0 0;color:var(--blue)}
+.hand .nm{font-family:Lexend,sans-serif;font-weight:700;font-size:clamp(36px,8vw,52px);line-height:1.05;margin:12px 0 4px;color:var(--ink)}
+.hand .score{margin:14px 0 10px}
+.hand .band-chip{display:inline-block;margin-bottom:6px}
+.shot{margin:20px auto 0;max-width:540px;background:color-mix(in srgb,var(--blue) 12%,var(--paper));border:1.5px solid var(--blue);border-radius:14px;padding:14px 16px;font-size:17px}
+.shot b{color:var(--blue)}
+.shot small{display:block;margin-top:6px;color:var(--soft);font-size:14px}
+.hacts{justify-content:center}
+.years{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:520px}
+.yr{min-height:96px;border:2px solid var(--blue);border-radius:16px;background:var(--paper);color:var(--blue);font:700 clamp(24px,5vw,30px)/1 Lexend,sans-serif}
+.yr:hover{background:color-mix(in srgb,var(--blue) 10%,var(--paper))}
+.inis{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px;max-width:620px}
+.ini{min-height:52px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:500 20px/1 Lexend,sans-serif}
+.ini:hover{border-color:var(--blue)}
+.ini.on{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+.me{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:18px;max-width:560px}
+.sendst{color:var(--ink)!important;margin-top:8px}
+.linkbtn{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;font:inherit;cursor:pointer}
+body.handmode .top,body.handmode #progPanel,body.handmode #rules{display:none}
+body.handmode .wrap{padding-top:16px;padding-bottom:16px}
+body.handmode .card{background:none;border:0;padding:0;min-height:0}
+body.handmode .hand{padding:18px 16px}
+body.handmode .hand .t{font-size:14px}
+body.handmode .hand .nm{font-size:clamp(34px,9vw,48px);margin:10px 0 2px}
+body.handmode .hand .score{font-size:clamp(52px,14vw,72px);margin:8px 0}
+body.handmode .shot{margin-top:12px;padding:12px 14px;font-size:16px}
+body.handmode .shot small{font-size:13px}
+body.handmode .acts{margin-top:14px}
+.mini{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:12px auto 4px;max-width:400px}
+.mini span{aspect-ratio:1;border-radius:4px;display:grid;place-items:center;font:500 13px/1 Lexend,sans-serif;color:#fff;background:var(--red)}
+.mini span.ok{background:var(--green)}
+.mini span.un{background:none;border:1.5px solid var(--line);color:var(--soft)}
+</style>
+
+<script>
+{
+// ===== Settings: paste your Google Apps Script web app address between the quotes =====
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbyOpnHSJ-9Hxo0K8SFxNBk7enD2qj4jAGm9Fb3_bBMbioFqR6aZ_4OiCYNcEnDdX7y4/exec';
+const QUIZ_KEY='gcse-german-2026';   // must match KEY in Code.gs
+// Initials for each year group. They must match row 4 of that year's tab in the Google Sheet exactly.
+const CLASSES={
+  'Year 10':['HB','LC','SD','HD','AD','RD','AE','MH','BL','SMB','FM','BR','RR','HR','AUK','EW','LMW','LWi'],
+  'Year 11':['CB','KB','FB','PG','BH','HH','AH','TH','LH','KM','AM','JN','PO','AR','JR','KR','FS','ES','TS','GS','EU','IV','MWJ']
+};
+// =====================================================================================
+const $=id=>document.getElementById(id);
+const card=$('card');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().replace(/ß/g,'ss').replace(/-/g,'').replace(/[.,!?;:"'„“”‘’…]/g,' ').replace(/\s+/g,' ').trim();
+const normCS=s=>s.replace(/[.,!?;:"'„“”‘’…]/g,' ').replace(/\s+/g,' ').trim();
+let Q=[];
+let st={name:'',year:'',pick:'',ref:0,started:false,done:false,view:'',idx:0,ans:[],ord:[],retry:false,sent:'',sendState:''};
+
+const quiz=()=>Q.find(q=>q.ref===st.ref);
+const qs=()=>quiz()?quiz().qs:[];
+const n=()=>qs().length;
+const score=()=>st.ans.filter(a=>a&&a.ok).length;
+function bandOf(s,N){return s>=Math.ceil(N*5/6)?['Yes','var(--green)','Secure on this grammar point']:s>=Math.ceil(N/2)?['Maybe','var(--amber)','Developing: review the mistakes']:['No','var(--red)','Not yet: go over the rule and try again']}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function today(){const d=new Date();return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()}
+
+function header(){
+  const z=quiz();
+  $('qTitle').textContent=z&&st.started?z.title:'German grammar quizzes';
+  $('qSub').textContent=z&&st.started?'GCSE German · grammar point '+z.ref+' · '+z.sec+' · '+(z.tier==='H'?'Higher only':'Foundation and Higher'):'GCSE German · Pearson Edexcel · 72 grammar points, marked as you go';
+  $('live').hidden=!st.started;
+  $('liveName').textContent=st.started?st.name+(st.year&&st.year!=='Test'?' · '+st.year:'')+' · ':'';
+  $('liveScore').textContent=score();
+  $('liveN').textContent=n();
+  $('progPanel').hidden=!st.started;
+  $('rulesTitle').textContent=z?'Remember: '+z.title:'Remember';
+  $('rulesTip').textContent=z?z.tip:'Pick a grammar point to see its rule here.';
+  $('rulesEx').textContent=z?'Example: '+z.ex:'';
+}
+function drawGrid(){
+  if(!st.started)return;
+  const N=n();let h='';
+  for(let r=0;r<N;r+=10){h+='<div class="rowp">';for(let i=r;i<Math.min(N,r+10);i++){const a=st.ans[i];h+='<button class="cell'+(a?(a.ok?' ok':' no'):'')+(i===st.idx&&!st.done?' cur':'')+'" data-i="'+i+'" aria-label="Question '+(i+1)+(a?(a.ok?', right':', wrong'):', not answered')+'">'+(i+1)+'</button>'}h+='</div>'}
+  $('grid').innerHTML=h;
+}
+function render(){
+  document.body.classList.toggle('handmode',st.started&&st.done&&st.view!=='review');
+  header();drawGrid();
+  if(!Q.length)return;
+  if(!st.started)return startView();
+  if(st.done)return st.view==='review'?results():handIn();
+  question();
+}
+function startView(){
+  const groups=[];for(const z of Q){let g=groups.find(x=>x.sec===z.sec);if(!g)groups.push(g={sec:z.sec,items:[]});g.items.push(z)}
+  const z=quiz();
+  if(!st.name)return whoView();
+  let h='<div class="start"><h2>Ready for a grammar quiz?</h2><p>Pick a grammar point. Each quiz has 15 questions and marks itself as you go.</p>';
+  h+='<div class="me"><span>You: <b>'+esc(st.name)+'</b>'+(st.year!=='Test'?' · '+esc(st.year):'')+'</span><button class="linkbtn" id="changeMe">Not you? Change</button></div>';
+  h+='<div class="field"><label for="gp">Grammar point</label><select class="sel" id="gp"><option value="">Choose a grammar point…</option>'+groups.map(g=>'<optgroup label="'+esc(g.sec)+'">'+g.items.map(x=>'<option value="'+x.ref+'"'+(x.ref===st.ref?' selected':'')+'>'+x.ref+'. '+esc(x.title)+(x.tier==='H'?' (Higher)':'')+'</option>').join('')+'</optgroup>').join('')+'</select></div>';
+  if(z)h+='<div class="pick"><b>'+z.ref+'. '+esc(z.title)+'</b><span class="tag'+(z.tier==='H'?' h':'')+'">'+(z.tier==='H'?'Higher only':'Foundation and Higher')+'</span><br><span style="color:var(--soft)">'+z.qs.length+' questions · e.g. '+esc(z.ex)+'</span></div>';
+  h+='<div class="acts"><button class="btn" id="begin"'+(st.name&&z?'':' disabled')+'>Start the quiz</button></div>';
+  h+='</div>';
+  card.innerHTML=h;
+}
+function whoView(){
+  let h='<div class="start">';
+  if(!st.year){
+    h+='<h2>Which year are you in?</h2><p>Tap your year group, then find your initials.</p>';
+    h+='<div class="years">'+Object.keys(CLASSES).map(y=>'<button class="yr" data-year="'+esc(y)+'">'+esc(y)+'</button>').join('')+'</div>';
+    h+='<p class="teach"><button class="linkbtn" data-year="Test">Teacher test</button> (results go to the Results tab only)</p>';
+  }else if(st.year==='Test'){
+    h+='<h2>Teacher test</h2><p>Your result will be logged on the Results tab but won’t change either year’s tracker.</p>';
+    h+='<div class="acts"><button class="btn" id="confirm" data-ini="Teacher test">Confirm: teacher test</button><button class="btn ghost" id="changeYear">Back</button></div>';
+  }else{
+    const list=CLASSES[st.year]||[];
+    h+='<h2>'+esc(st.year)+': tap your initials</h2><p>Check it’s really you, then press Confirm.</p>';
+    if(list.length){
+      h+='<div class="inis">'+list.map(x=>'<button class="ini'+(x===st.pick?' on':'')+'" data-pick="'+esc(x)+'" aria-pressed="'+(x===st.pick)+'">'+esc(x)+'</button>').join('')+'</div>';
+    }else h+='<p class="pick">The '+esc(st.year)+' initials haven’t been added yet. Ask your teacher.</p>';
+    h+='<div class="acts"><button class="btn" id="confirm"'+(st.pick?'':' disabled')+'>'+(st.pick?'Confirm: I’m '+esc(st.pick):'Confirm')+'</button><button class="btn ghost" id="changeYear">Change year</button></div>';
+  }
+  card.innerHTML=h+'</div>';
+}
+function gapHTML(q,a){
+  const parts=q.p.split('___');
+  if(parts.length===1)return esc(q.p);
+  const cls=a?(a.ok?' good':' bad'):'';
+  const fill=a?(a.ok?a.given:q.a):'';
+  const fills=parts.length>2?fill.split(' … '):[fill];
+  return parts.map((p,i)=>esc(p)+(i<parts.length-1?'<span class="gap'+cls+'">'+(a?esc(fills[i]??''):'&nbsp;')+'</span>':'')).join('');
+}
+function question(){
+  const i=st.idx,q=qs()[i],a=st.ans[i],N=n();
+  let h='<div class="sec"><span><b>Grammar point '+st.ref+'</b> · '+esc(quiz().sec)+'</span><span>Question '+(i+1)+' of '+N+'</span></div>';
+  const hasGap=q.p.includes('___');
+  h+='<p class="instr">'+(q.t==='m'?'Choose the correct answer.':hasGap?'Type the missing word or words.':'Type your answer in German.')+'</p>';
+  h+='<div class="prompt">'+gapHTML(q,a)+'</div>';
+  if(q.t==='m'){
+    const opts=st.ord[i]||(st.ord[i]=shuffle([q.a,...q.d]));
+    const long=opts.some(o=>o.length>22);
+    h+='<div class="choices'+(long?' long':'')+'">'+opts.map(o=>{let c='ch';if(a){if(o===q.a)c+=' right';else if(o===a.given)c+=' wrong'}return '<button class="'+c+'" data-o="'+esc(o)+'"'+(a?' disabled':'')+'>'+esc(o)+'</button>'}).join('')+'</div>';
+  }else{
+    h+='<input class="ans" id="inp" type="text" autocomplete="off" autocapitalize="'+(hasGap?'off':'sentences')+'" spellcheck="false" placeholder="'+(hasGap?'Type the missing word':'Type your German sentence')+'"'+(a?' disabled value="'+esc(a.given)+'"':'')+'>';
+    if(!a)h+='<div class="uml">'+['ä','ö','ü','ß'].map(u=>'<button data-u="'+u+'" aria-label="Insert '+u+'">'+u+'</button>').join('')+'</div>';
+  }
+  h+='<div class="fb'+(a?' show '+(a.ok?'good':'bad'):'')+'" id="fb">'+(a?fbHTML(q,a):'')+'</div>';
+  h+='<div class="acts">';
+  if(q.t==='t'&&!a)h+='<button class="btn" id="check">Check</button>';
+  h+='<button class="btn ghost" id="prev"'+(i===0?' disabled':'')+'>Back</button>';
+  h+='<button class="btn'+(a?'':' ghost')+'" id="next">'+(i===N-1?'See results':'Next')+'</button></div>';
+  card.innerHTML=h;
+  const inp=$('inp');if(inp&&!a)inp.focus({preventScroll:true});
+}
+function fbHTML(q,a){
+  if(a.ok)return '<div class="mark">Richtig!</div><p>'+esc(q.w||'')+'</p>';
+  return '<div class="mark">Nicht ganz</div><p>Answer: <span class="model">'+esc(q.a)+'</span></p>'+(q.w?'<p>'+esc(q.w)+'</p>':'');
+}
+function mark(q,given){
+  if(q.t==='m')return given===q.a;
+  if(q.cs)return q.ok.some(o=>normCS(o)===normCS(given));
+  return q.ok.some(o=>norm(o)===norm(given));
+}
+function answer(given){
+  const q=qs()[st.idx];if(st.ans[st.idx])return;
+  if(q.t==='t'&&!given.trim()){const f=$('fb');f.className='fb show bad';f.innerHTML='<p>Type an answer first.</p>';return}
+  st.ans[st.idx]={given:given.trim(),ok:mark(q,given)};render();
+}
+function top(){window.scrollTo({top:0,behavior:'smooth'})}
+function go(i){st.idx=Math.max(0,Math.min(n()-1,i));st.done=false;render();top()}
+function finish(){st.done=true;st.view='hand';sendResult();render();top()}
+function sendResult(){
+  if(!SCRIPT_URL)return;
+  const key=st.ref+'|'+st.attempt;
+  if(st.sent===key)return;
+  st.sent=key;st.sendState='sending';
+  const s=score(),N=n(),z=quiz();
+  const body=JSON.stringify({key:QUIZ_KEY,year:st.year,name:st.name,ref:z.ref,title:z.title,score:s,total:N,band:bandOf(s,N)[0],retry:st.retry});
+  fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:true})
+    .then(()=>{st.sendState='sent';showSend()})
+    .catch(()=>{st.sendState='failed';st.sent='';showSend()});
+}
+function sendText(){
+  if(!SCRIPT_URL||!st.sendState)return '';
+  if(st.sendState==='sending')return 'Sending your result to your teacher…';
+  if(st.sendState==='sent')return '<b>Your result has been sent to your teacher.</b>';
+  return 'Your result could not be sent. <button class="linkbtn" id="resend">Try again</button> – your screenshot still counts.';
+}
+function showSend(){const el=$('sendStatus');if(el)el.innerHTML=sendText()}
+function handIn(){
+  const s=score(),N=n(),band=bandOf(s,N),z=quiz();
+  card.innerHTML='<div class="hand"><p class="t">GCSE German grammar quiz · '+(st.year!=='Test'?esc(st.year)+' · ':'')+today()+'</p><p class="gp">'+z.ref+'. '+esc(z.title)+'</p><div class="nm">'+esc(st.name)+'</div><div class="score">'+s+'<small> / '+N+'</small></div><div class="band-chip" style="background:'+band[1]+'">Tracker: '+band[0]+'</div><p class="t">'+Math.round(s/N*100)+'%</p><div class="mini" aria-label="Question results">'+st.ans.map((a,i)=>'<span class="'+(a?(a.ok?'ok':''):'un')+'">'+(i+1)+'</span>').join('')+'</div></div>'+
+  '<div class="shot"><b>Take a screenshot of this page now</b> and upload it to your <b>Teams assignment</b>.<small>iPhone: side button + volume up. Android: power + volume down. Laptop: Windows key + Shift + S.</small>'+(SCRIPT_URL?'<small class="sendst" id="sendStatus">'+sendText()+'</small>':'')+'</div>'+
+  '<div class="acts hacts"><button class="btn" id="review">See my answers</button></div>';
+}
+function results(){
+  const s=score(),N=n(),band=bandOf(s,N),z=quiz();
+  const wrong=qs().map((q,i)=>({q,i,a:st.ans[i]})).filter(x=>!x.a||!x.a.ok);
+  const un=st.ans.filter(a=>!a).length;
+  let h='<div class="res"><h2>Your answers</h2><p style="margin:0;color:var(--soft)">'+esc(st.name)+' · '+z.ref+'. '+esc(z.title)+' · '+today()+'</p>';
+  h+='<div class="big"><div class="score">'+s+'<small> / '+N+'</small></div><div><div class="band-chip" style="background:'+band[1]+'">Tracker: '+band[0]+'</div><p style="margin:8px 0 0">'+Math.round(s/N*100)+'% · '+band[2]+'</p></div></div>';
+  if(un)h+='<p>'+un+' question'+(un>1?'s':'')+' not answered.</p>';
+  if(wrong.length)h+='<h3 style="font-size:20px;margin:6px 0 10px">To review</h3><ul class="miss">'+wrong.map(x=>'<li><b>'+(x.i+1)+'.</b> '+esc(x.q.p)+'<br>'+(x.a?'<span class="y">'+esc(x.a.given)+'</span> → ':'')+'<span class="c">'+esc(x.q.a)+'</span></li>').join('')+'</ul>';
+  else h+='<p class="mark" style="color:var(--green);font-size:36px">Alles richtig!</p>';
+  h+='<div class="acts"><button class="btn ghost" id="back">Back to my hand-in page</button>'+(wrong.length?'<button class="btn" id="retry">Retry the '+wrong.length+' I got wrong</button>':'')+'<button class="btn ghost" id="other">Choose another grammar point</button><button class="btn ghost" id="restart">Next student</button></div>';
+  h+='<p class="note">Retrying changes your score, so screenshot your hand-in page first. Retries of mistakes are not saved to the tracker. Tracker bands for 15 questions: 13–15 Yes, 8–12 Maybe, 0–7 No (30 questions: 25–30 Yes, 15–24 Maybe).</p></div>';
+  card.innerHTML=h;
+}
+function clearHash(){if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}
+function resetQuiz(){st.ans=Array(n()).fill(null);st.ord=[];st.idx=0;st.done=false;st.view='';st.retry=false;st.sendState='';st.attempt=(st.attempt||0)+1}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.year!==undefined&&!st.started){st.year=t.dataset.year;st.pick='';render();return top()}
+  if(t.dataset.pick!==undefined&&!st.started){st.pick=t.dataset.pick;render();return}
+  if(t.id==='changeYear'){st.year='';st.pick='';render();return top()}
+  if(t.id==='confirm'){const v=st.year==='Test'?'Teacher test':st.pick;if(!v)return;st.name=v;render();return top()}
+  if(t.id==='changeMe'){st.name='';st.pick='';st.year='';render();return top()}
+  if(t.id==='begin'){if(!st.name||!quiz())return;resetQuiz();st.started=true;return go(0)}
+  if(t.id==='resend'){st.sent='';sendResult();return showSend()}
+  if(!st.started)return;
+  if(t.dataset.i!==undefined)return go(+t.dataset.i);
+  if(t.dataset.o!==undefined)return answer(t.dataset.o);
+  if(t.id==='check')return answer($('inp').value);
+  if(t.id==='prev')return go(st.idx-1);
+  if(t.id==='next'){if(st.idx===n()-1)return finish();return go(st.idx+1)}
+  if(t.id==='review'){st.view='review';render();return top()}
+  if(t.id==='back'){st.view='hand';render();return top()}
+  if(t.id==='retry'){st.ans=st.ans.map(a=>a&&a.ok?a:null);st.retry=true;st.attempt++;st.sendState='';return go(st.ans.findIndex(a=>!a))}
+  if(t.id==='other'){st.started=false;resetQuiz();render();return top()}
+  if(t.id==='restart'){st.started=false;st.name='';st.year='';st.pick='';resetQuiz();render();return top()}
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='gp'){st.ref=+e.target.value||0;render()}
+});
+document.addEventListener('pointerdown',e=>{
+  const u=e.target.closest('[data-u]');if(!u)return;e.preventDefault();
+  const inp=$('inp');if(!inp||inp.disabled)return;
+  const s=inp.selectionStart??inp.value.length,en=inp.selectionEnd??s;
+  inp.value=inp.value.slice(0,s)+u.dataset.u+inp.value.slice(en);inp.focus();inp.setSelectionRange(s+1,s+1);
+});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||st.done||!st.started)return;
+  const a=st.ans[st.idx];
+  if(e.target.id==='inp'&&!a){e.preventDefault();return answer(e.target.value)}
+  if(a&&e.target.tagName!=='BUTTON'){e.preventDefault();st.idx===n()-1?finish():go(st.idx+1)}
+});
+if(window.matchMedia('(max-width:899px)').matches)$('rules').open=false;
+const start=d=>{
+  fetch('quizzes.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(data=>{
+    Q=data;clearHash();render();
+  }).catch(()=>{card.innerHTML='<p class="instr">The questions didn’t load. Check your connection and refresh the page.</p>'});
+};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
